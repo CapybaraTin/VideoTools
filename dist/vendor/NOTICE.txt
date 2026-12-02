@@ -1,0 +1,11 @@
+@ffmpeg/ffmpeg 0.12.15
+Copyright (c) ffmpeg.wasm contributors. MIT License.
+https://github.com/ffmpegwasm/ffmpeg.wasm
+
+@ffmpeg/core 0.12.10
+Built FFmpeg WebAssembly core, including GPL components (libx264).
+FFmpeg: https://ffmpeg.org/ and https://github.com/FFmpeg/FFmpeg
+Core build sources/configuration: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/build
+Upstream package: https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10
+FFmpeg license: GNU General Public License version 2 or later for GPL builds.
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

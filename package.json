@@ -1,0 +1,15 @@
+{
+  "name": "frameflow-video-workspace",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-local spatial video stacking, region cropping, image sequence encoding and synchronized playback",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check dist/app.js && node --check dist/processing.js",
+    "test": "node --test tests/geometry.test.mjs",
+    "test:ffmpeg": "node --test tests/ffmpeg.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

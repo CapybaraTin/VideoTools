@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#167c66" />
+    <meta
+      name="description"
+      content="帧序 FrameFlow：图片序列转视频、视频画面拼接与裁切拆分、多视频同步播放。所有素材在本地浏览器处理。"
+    />
+    <title>帧序 FrameFlow · 视频工作台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="帧序首页"
+        ><span class="brandmark">▥</span
+        ><span>帧序 <small>FrameFlow</small></span></a
+      >
+      <div class="nav-label">工作空间</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-icon">◈</div>
+        <strong>你的素材，只在本地</strong>
+        <p>文件在浏览器内处理<br />无需上传，安心创作</p>
+        <button class="text-button" id="help-side">使用指南</button>
+      </div>
+      <div class="version">FrameFlow <span>v2.0</span></div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumb">
+          工作空间 <span>/</span> <strong id="crumb">图片序列转视频</strong>
+        </div>
+        <div class="header-right">
+          <span class="local-badge"><span></span> 本地处理</span
+          ><button id="help" class="icon-button" aria-label="打开使用指南">
+            ?
+          </button>
+        </div>
+      </header>
+      <main>
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR EVERYDAY VIDEO WORKSPACE</div>
+            <h1>让视频处理，更简单<span>。</span></h1>
+            <p>从一帧到一段，每一步都井然有序。</p>
+          </div>
+          <div class="heading-art" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div>▶</div>
+          </div>
+        </div>
+        <section
+          class="tool-grid"
+          id="tool-grid"
+          aria-label="视频工具"
+        ></section>
+        <div class="workspace-heading">
+          <div>
+            <h2 id="workspace-title">图片序列转视频</h2>
+            <span id="workspace-description">把连续画面，变成流畅影像。</span>
+          </div>
+          <button class="text-button" id="demo">试用示例素材</button>
+        </div>
+        <div class="workspace" id="workspace">
+          <section class="material-panel panel">
+            <div class="panel-heading">
+              <h3>素材列表 <span class="count" id="file-count">0</span></h3>
+              <button class="text-button subtle" id="clear">清空</button>
+            </div>
+            <div
+              id="dropzone"
+              class="dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="选择或拖入素材"
+            >
+              <div class="upload-icon" id="upload-icon"></div>
+              <h3 id="drop-title">将图片拖到这里</h3>
+              <p id="drop-desc">支持 JPG、PNG、WebP，可一次选择多张</p>
+              <div class="import-buttons">
+                <button class="button primary" id="pick" tabindex="-1">
+                  ＋ 选择图片</button
+                ><button class="button secondary" id="folder-pick">
+                  选择文件夹
+                </button>
+              </div>
+              <span class="drop-foot" id="drop-foot"
+                >按文件名自然排序 · 支持拖动调整顺序</span
+              >
+            </div>
+            <input
+              id="file-input"
+              type="file"
+              hidden
+              multiple
+              accept="image/jpeg,image/png,image/webp"
+            /><input
+              id="folder-input"
+              type="file"
+              webkitdirectory
+              directory
+              multiple
+              hidden
+            />
+            <p id="import-status" role="status" hidden></p>
+            <div id="file-toolbar" class="file-toolbar" hidden>
+              <span id="summary"></span
+              ><select id="sort" aria-label="素材排序">
+                <option value="name">文件名排序</option>
+                <option value="reverse">倒序排列</option>
+                <option value="custom">手动排序</option>
+              </select>
+            </div>
+            <div id="file-list" class="file-list"></div>
+            <button class="text-button more-files" id="more-files" hidden>
+              显示更多
+            </button>
+            <div id="source-preview"></div>
+            <div class="material-note">
+              <span>◈</span
+              ><span id="material-note"
+                >小提示：frame_1、frame_2、frame_10 会按数字顺序排列。</span
+              >
+            </div>
+          </section>
+          <aside class="settings-panel panel">
+            <div class="panel-heading">
+              <h3 id="settings-title">输出设置</h3>
+              <span class="tag">可自定义</span>
+            </div>
+            <div id="settings" class="settings"></div>
+            <div class="export-area">
+              <div class="estimate" id="estimate">
+                <span>预计时长</span><strong>—</strong>
+              </div>
+              <button class="button primary export" id="export" disabled>
+                生成视频
+              </button>
+              <p id="export-note">导出为 MP4 · 兼容常用播放器</p>
+            </div>
+          </aside>
+        </div>
+        <section class="panel playback-panel" id="playback-panel" hidden>
+          <div class="panel-heading">
+            <h3>同步预览 <span class="tag">独立视频 · 同一时间轴</span></h3>
+            <label
+              >布局
+              <select id="grid-columns">
+                <option value="2">双列</option>
+                <option value="3">三列</option>
+                <option value="1">单列</option>
+              </select></label
+            >
+          </div>
+          <div class="players" id="players"></div>
+          <div class="sync-bar">
+            <button id="play-all" class="button primary">全部播放</button
+            ><button id="reset-play" class="button secondary">回到开头</button
+            ><input
+              type="range"
+              id="seek-all"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0"
+              aria-label="同步播放进度"
+            /><span id="play-time">00:00 / 00:00</span
+            ><select id="play-rate" aria-label="播放速度">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <p class="play-hint">
+            默认全部静音，可单独开启某个视频的声音。较短的视频播放结束后停留在最后一帧。同步播放并非逐帧精确同步。
+          </p>
+        </section>
+        <section class="panel results" id="results-panel">
+          <div class="panel-heading">
+            <h3>处理结果 <span id="result-count" class="count">0</span></h3>
+            <button class="text-button" id="download-all" hidden>
+              打包下载 ZIP
+            </button>
+          </div>
+          <div id="job" hidden>
+            <div class="job-top">
+              <strong id="job-label">正在准备</strong
+              ><button id="cancel" class="text-button">取消</button>
+            </div>
+            <div class="progress-track"><div id="progress"></div></div>
+            <p id="job-detail"></p>
+          </div>
+          <div id="results">
+            <div class="result-empty">
+              <span>▤</span>
+              <p>
+                准备好素材，就可以开始了<span
+                  >处理完成的视频会出现在这里，可预览或下载。</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <span>少一些繁琐，多一些创作。</span
+          ><span
+            >帧序 FrameFlow
+            <span class="footer-dot">·</span> 为每一帧留出空间</span
+          >
+        </footer>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="help-dialog">
+      <div class="modal-heading">
+        <h2>使用指南</h2>
+        <button class="icon-button" id="close-help" aria-label="关闭">×</button>
+      </div>
+      <div class="help-content">
+        <h3>图片序列转视频</h3>
+        <p>
+          选择图片或整个文件夹。文件夹内的所有受支持图片（含子文件夹）按相对路径自然排序，非图片自动忽略；可手动调整顺序。支持
+          JPG、PNG、WebP、BMP、GIF（只读取首帧）。48 张图片以 24 fps 输出为 2
+          秒视频。
+        </p>
+        <h3>视频画面拼接</h3>
+        <p>
+          把多个视频上下、左右或网格排列在同一画面内，所有视频同时从头播放。列表顺序对应从左到右、从上到下的位置。每格尺寸决定最终分辨率，例如上下两个
+          640 × 360 视频输出为 640 × 720。
+        </p>
+        <p>
+          可选择与最短视频同时结束，或在较短视频结束后定格最后一帧直到最长视频结束。声音可静音、保留指定视频或混合。不会把视频按时间前后接起来。
+        </p>
+        <h3>视频画面拆分</h3>
+        <p>
+          按画面上的区域裁出各自独立的视频，每个输出保留原视频的完整时间长度。支持上下/左右等分、双区域分界线调整、网格、自定义矩形。分界线可用百分比或像素；自定义区域每行输入
+          x, y, 宽, 高。
+        </p>
+        <p>
+          坐标原点是画面左上角。H.264
+          输出使用偶数坐标和尺寸；等分边界会向下对齐到偶数，奇数宽高边缘可能舍弃
+          1
+          像素。请根据预览确认边界。裁切不会自动判断原始拼接位置，也无法分离已经混合的音轨。
+        </p>
+        <h3>多视频同步播放</h3>
+        <p>
+          多个独立视频共享播放、暂停、倍速与进度控制，不生成新视频。浏览器同步存在少量误差。
+        </p>
+        <h3>文件大小与本地处理</h3>
+        <p>
+          已移除 300 MB
+          及素材数量的人为限制。素材不上传，实际处理能力仍取决于浏览器与设备内存；视频输出和打包下载仍需要内存，特别大的任务可能失败。建议桌面
+          Chrome/Edge，长视频优先逐个下载。首次导出需加载约 32 MB 的引擎。
+        </p>
+        <p>
+          请保持页面打开。刷新会清除素材和处理结果，请及时下载。目录版源码可自行部署，无需
+          Java 后端。
+        </p>
+      </div>
+      <button id="help-done" class="button primary">开始创作</button>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

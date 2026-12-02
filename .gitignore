@@ -1,0 +1,39 @@
+# Dependencies and caches
+node_modules/
+.npm/
+.cache/
+
+# Local secrets (keep shareable configuration examples)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# Logs and test output
+*.log
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Editor and operating system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local temporary files and archives
+tmp/
+temp/
+*.tmp
+*.bak
+*.zip
+*.tar.gz
+
+# dist/ is the runnable application source: commit it, including
+# vendor/*.bin (FFmpeg runtime) and demo*.mp4 (sample videos).
